@@ -1,11 +1,22 @@
 name: Publish Package to GitHub NPM Registry
 
 on: 
-  ????: 
-    
+  release: 
+    types: published
 jobs:
     npm-package:
       runs-on: ubuntu-latest
       steps:
         - name: Checkout Repository
           uses: actions/checkout@v4
+        - name: Setup NodeJs Version - 20.x..
+          uses: actions/setup-node@v5
+          with:
+            node-version: '20.x'
+            registy-url: 'https.//npm.pkg.github.com'
+        - name: Install dependencies
+          run : npm install
+        - name: publish to Gibhub Registry
+          run: npm publish 
+          env:
+                NODE_AUTH_TOKEN: ${{secrets.GITHUB_TOKEN}}
